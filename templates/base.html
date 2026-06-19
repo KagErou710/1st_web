@@ -1,0 +1,119 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{% trans "Webサイト制作サービス" %}{% endblock %}</title>
+<meta name="description" content="{% block description %}{% trans 'タイの飲食店・美容院・小売店向けのWebサイト制作サービス' %}{% endblock %}">
+
+<!-- OGP -->
+<meta property="og:title" content="{% block og_title %}{% trans "Webサイト制作サービス" %}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{% trans 'タイの飲食店・美容院・小売店向けのWebサイト制作サービス' %}{% endblock %}">
+<meta property="og:type" content="website">
+
+<!-- Tailwind CSS（CDN・ビルド不要） -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#2563EB',
+          accent: '#F59E0B',
+        },
+        fontFamily: {
+          thai: ['"Noto Sans Thai"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Google Fonts: Noto Sans Thai -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Alpine.js（CDN）+ intersect プラグイン（スクロールフェードイン用） -->
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>
+  body { font-family: 'Noto Sans Thai', sans-serif; }
+  [x-cloak] { display: none !important; }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="bg-[#F9FAFB] text-gray-800">
+
+<!-- ヘッダー -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="{% url 'core:index' %}" class="text-xl font-bold text-primary">SiteCraft Thailand</a>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="{% url 'core:index' %}" class="hover:text-primary">{% trans "ホーム" %}</a>
+      <a href="{% url 'core:index' %}#services" class="hover:text-primary">{% trans "サービス" %}</a>
+      <a href="{% url 'core:index' %}#portfolio" class="hover:text-primary">{% trans "制作実績" %}</a>
+      <a href="{% url 'core:index' %}#pricing" class="hover:text-primary">{% trans "料金" %}</a>
+      <a href="{% url 'contact:form' %}" class="hover:text-primary">{% trans "お問い合わせ" %}</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- 言語切替 -->
+      <form action="{% url 'set_language' %}" method="post" class="flex items-center gap-1">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.path }}">
+        <button type="submit" name="language" value="th" class="text-xs px-2 py-1 rounded {% if LANGUAGE_CODE == 'th' %}bg-primary text-white{% else %}text-gray-500{% endif %}">TH</button>
+        <button type="submit" name="language" value="en" class="text-xs px-2 py-1 rounded {% if LANGUAGE_CODE == 'en' %}bg-primary text-white{% else %}text-gray-500{% endif %}">EN</button>
+      </form>
+
+      <a href="{% url 'contact:form' %}" class="hidden sm:inline-block bg-accent text-white text-sm font-semibold px-4 py-2 rounded-full hover:opacity-90">
+        {% trans "無料相談はこちら" %}
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- LINEで相談する固定ボタン -->
+<a href="https://line.me/" target="_blank" rel="noopener"
+   class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#06C755] text-white px-4 py-3 rounded-full shadow-lg hover:opacity-90">
+  <span class="font-bold text-sm">{% trans "LINEで相談する" %}</span>
+</a>
+
+<!-- フッター -->
+<footer class="bg-gray-900 text-gray-300 mt-16">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-3">
+    <div>
+      <h3 class="text-white font-bold text-lg mb-3">SiteCraft Thailand</h3>
+      <p class="text-sm">{% trans "タイの飲食店・美容院・小売店向けのWebサイト制作サービスです。" %}</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3">{% trans "リンク" %}</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="{% url 'core:index' %}" class="hover:text-white">{% trans "ホーム" %}</a></li>
+        <li><a href="{% url 'contact:form' %}" class="hover:text-white">{% trans "お問い合わせ" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3">{% trans "SNS / LINE" %}</h4>
+      <div class="flex items-center gap-3 mb-3">
+        <a href="https://line.me/" target="_blank" rel="noopener" class="hover:text-white">LINE</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" class="hover:text-white">Facebook</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="hover:text-white">Instagram</a>
+      </div>
+      <img src="https://placehold.co/120x120?text=LINE+QR" alt="LINE QRコード" class="rounded bg-white p-1 w-24">
+    </div>
+  </div>
+  <div class="border-t border-gray-700 py-4 text-center text-xs text-gray-500">
+    &copy; {% now "Y" %} SiteCraft Thailand. All rights reserved.
+  </div>
+</footer>
+
+{% block extra_body %}{% endblock %}
+</body>
+</html>

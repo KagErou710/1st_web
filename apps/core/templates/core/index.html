@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<!-- ヒーローセクション -->
+<section class="bg-gradient-to-br from-primary to-blue-800 text-white">
+  <div class="max-w-6xl mx-auto px-4 py-20 sm:py-28 text-center">
+    <h1 class="text-3xl sm:text-5xl font-bold leading-tight mb-6">
+      {% trans "ร้านของคุณก็มีเว็บไซต์มืออาชีพได้" %}
+    </h1>
+    <p class="text-lg sm:text-xl text-blue-100 mb-10">
+      {% trans "เราออกแบบและพัฒนาเว็บไซต์สำหรับร้านอาหาร ร้านเสริมสวย และร้านค้าปลีกในไทย ให้ลูกค้าเจอคุณง่ายขึ้นบนมือถือ" %}
+    </p>
+    <a href="{% url 'contact:form' %}"
+       class="inline-block bg-accent text-white font-bold px-8 py-4 rounded-full text-lg shadow-lg hover:opacity-90 transition">
+      {% trans "無料相談はこちら" %}
+    </a>
+  </div>
+</section>
+
+<!-- サービス概要カード -->
+<section id="services" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12">{% trans "サービス内容" %}</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div x-data="{ shown: false }" x-intersect.once="shown = true" x-show="shown" x-cloak
+         x-transition:enter="transition ease-out duration-700"
+         x-transition:enter-start="opacity-0 translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         class="bg-white rounded-xl shadow p-6 text-center">
+      <div class="text-4xl mb-4">🌐</div>
+      <h3 class="font-bold text-lg mb-2">{% trans "Webサイト制作" %}</h3>
+      <p class="text-sm text-gray-600">{% trans "レスポンシブ対応のオリジナルWebサイトを制作します。" %}</p>
+    </div>
+
+    <div x-data="{ shown: false }" x-intersect.once="shown = true" x-show="shown" x-cloak
+         x-transition:enter="transition ease-out duration-700 delay-100"
+         x-transition:enter-start="opacity-0 translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         class="bg-white rounded-xl shadow p-6 text-center">
+      <div class="text-4xl mb-4">🔍</div>
+      <h3 class="font-bold text-lg mb-2">SEO</h3>
+      <p class="text-sm text-gray-600">{% trans "検索結果で見つけてもらいやすくするための対策を行います。" %}</p>
+    </div>
+
+    <div x-data="{ shown: false }" x-intersect.once="shown = true" x-show="shown" x-cloak
+         x-transition:enter="transition ease-out duration-700 delay-200"
+         x-transition:enter-start="opacity-0 translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         class="bg-white rounded-xl shadow p-6 text-center">
+      <div class="text-4xl mb-4">💬</div>
+      <h3 class="font-bold text-lg mb-2">{% trans "LINE連携" %}</h3>
+      <p class="text-sm text-gray-600">{% trans "タイで一番使われているLINEからすぐ相談できるようにします。" %}</p>
+    </div>
+
+    <div x-data="{ shown: false }" x-intersect.once="shown = true" x-show="shown" x-cloak
+         x-transition:enter="transition ease-out duration-700 delay-300"
+         x-transition:enter-start="opacity-0 translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         class="bg-white rounded-xl shadow p-6 text-center">
+      <div class="text-4xl mb-4">🛠️</div>
+      <h3 class="font-bold text-lg mb-2">{% trans "保守運用" %}</h3>
+      <p class="text-sm text-gray-600">{% trans "公開後の更新・トラブル対応も継続してサポートします。" %}</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 制作実績プレビュー -->
+<section id="portfolio" class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12">{% trans "制作実績" %}</h2>
+
+    {% if portfolio_list %}
+    <div class="grid sm:grid-cols-3 gap-6">
+      {% for item in portfolio_list %}
+      <a href="{{ item.url|default:'#' }}" target="_blank" rel="noopener" class="block rounded-xl overflow-hidden shadow hover:shadow-lg transition">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <span class="text-xs font-semibold text-primary">{{ item.get_category_display }}</span>
+          <h3 class="font-bold mt-1">{{ item.title }}</h3>
+          <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ item.description }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-gray-500">{% trans "現在準備中です。" %}</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12">{% trans "お客様の声" %}</h2>
+  <div class="grid sm:grid-cols-3 gap-6">
+    <div class="bg-white rounded-xl shadow p-6">
+      <p class="text-sm text-gray-600 mb-4">"{% trans "เว็บไซต์ใหม่ทำให้ลูกค้าโทรจองโต๊ะเพิ่มขึ้นมาก ขอบคุณมากครับ" %}"</p>
+      <p class="font-semibold">— {% trans "ร้านอาหารไทยรสเด็ด" %}</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+      <p class="text-sm text-gray-600 mb-4">"{% trans "ลูกค้าใหม่หาเราเจอจาก Google ง่ายขึ้นมากค่ะ" %}"</p>
+      <p class="font-semibold">— {% trans "ร้านเสริมสวย Beauty Time" %}</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6">
+      <p class="text-sm text-gray-600 mb-4">"{% trans "ทีมงานดูแลดีมาก ตอบไว ปรับแก้เร็ว" %}"</p>
+      <p class="font-semibold">— {% trans "ร้านค้าปลีก Smart Shop" %}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 料金プラン比較表 -->
+<section id="pricing" class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12">{% trans "料金プラン" %}</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+
+      <div class="border rounded-xl p-8 text-center">
+        <h3 class="font-bold text-xl mb-2">Starter</h3>
+        <p class="text-3xl font-bold text-primary mb-4">฿9,900</p>
+        <ul class="text-sm text-gray-600 space-y-2 mb-6">
+          <li>{% trans "1ページ構成" %}</li>
+          <li>{% trans "レスポンシブ対応" %}</li>
+          <li>{% trans "Google Maps埋め込み" %}</li>
+        </ul>
+        <a href="{% url 'contact:form' %}" class="inline-block border border-primary text-primary font-semibold px-6 py-2 rounded-full hover:bg-primary hover:text-white transition">{% trans "相談する" %}</a>
+      </div>
+
+      <div class="border-2 border-accent rounded-xl p-8 text-center relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">{% trans "人気" %}</span>
+        <h3 class="font-bold text-xl mb-2">Standard</h3>
+        <p class="text-3xl font-bold text-primary mb-4">฿19,900</p>
+        <ul class="text-sm text-gray-600 space-y-2 mb-6">
+          <li>{% trans "5ページ構成" %}</li>
+          <li>{% trans "メニュー・予約フォーム" %}</li>
+          <li>{% trans "LINE連携" %}</li>
+        </ul>
+        <a href="{% url 'contact:form' %}" class="inline-block bg-accent text-white font-semibold px-6 py-2 rounded-full hover:opacity-90 transition">{% trans "相談する" %}</a>
+      </div>
+
+      <div class="border rounded-xl p-8 text-center">
+        <h3 class="font-bold text-xl mb-2">Premium</h3>
+        <p class="text-3xl font-bold text-primary mb-4">฿39,900</p>
+        <ul class="text-sm text-gray-600 space-y-2 mb-6">
+          <li>{% trans "ページ数無制限" %}</li>
+          <li>{% trans "SEO対策込み" %}</li>
+          <li>{% trans "保守運用付き" %}</li>
+        </ul>
+        <a href="{% url 'contact:form' %}" class="inline-block border border-primary text-primary font-semibold px-6 py-2 rounded-full hover:bg-primary hover:text-white transition">{% trans "相談する" %}</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせCTAバナー -->
+<section class="bg-primary text-white py-16">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-4">{% trans "まずは無料相談から" %}</h2>
+    <p class="mb-8 text-blue-100">{% trans "お店に合ったプランをご提案します。お気軽にお問い合わせください。" %}</p>
+    <a href="{% url 'contact:form' %}" class="inline-block bg-accent text-white font-bold px-8 py-4 rounded-full text-lg shadow-lg hover:opacity-90 transition">
+      {% trans "無料相談はこちら" %}
+    </a>
+  </div>
+</section>
+
+{% endblock %}
