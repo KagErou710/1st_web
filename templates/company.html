@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto">
+  <!-- Header -->
+  <div class="text-center mb-20 flex flex-col gap-4 max-w-2xl mx-auto">
+    <span class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.nav.company }}</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      <span class="text-gradient-gold">{{ t.company.title }}</span>
+    </h1>
+    <p class="text-sm text-[#8892B0] leading-relaxed">
+      {{ t.company.subtitle }}
+    </p>
+    <div class="w-16 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+  </div>
+
+  <!-- Grid Layout: Profile & Info -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+    <!-- Left Side: Mission & Values -->
+    <div class="flex flex-col gap-8">
+      <div class="glass-panel p-8 rounded-3xl border-[#D4AF37]/15 relative overflow-hidden flex flex-col gap-4 shadow-lg">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/5 rounded-full blur-2xl pointer-events-none"></div>
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5 text-[#D4AF37]"></i>
+          <span>{{ t.company.missionTitle }}</span>
+        </h2>
+        <p class="text-xs text-[#A8B2D1] leading-relaxed whitespace-pre-line">
+          {{ t.company.missionDesc }}
+        </p>
+      </div>
+
+      <div class="glass-panel p-8 rounded-3xl border-[#D4AF37]/15 relative overflow-hidden flex flex-col gap-4 shadow-lg">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/5 rounded-full blur-2xl pointer-events-none"></div>
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="shield" class="w-5 h-5 text-[#D4AF37]"></i>
+          <span>{{ t.company.securityTitle }}</span>
+        </h2>
+        <p class="text-xs text-[#A8B2D1] leading-relaxed whitespace-pre-line">
+          {{ t.company.securityDesc }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Side: Corporate Table Profile -->
+    <div class="glass-panel p-8 md:p-10 rounded-3xl border-[#8892B0]/10 flex flex-col justify-between shadow-lg">
+      <div>
+        <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-[#8892B0]/10 pb-4">
+          <i data-lucide="building" class="w-5 h-5 text-[#D4AF37]"></i>
+          <span>{% if language == 'ja' %}概要・プロフィール{% else %}Business Profile{% endif %}</span>
+        </h2>
+
+        <dl class="flex flex-col gap-6">
+          <div>
+            <dt class="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] mb-1">
+              {{ t.company.operatorLabel }}
+            </dt>
+            <dd class="text-xs font-semibold text-white">
+              {{ t.company.operatorValue }}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] mb-1">
+              {{ t.company.businessLabel }}
+            </dt>
+            <dd class="text-xs text-[#CCD6F6] leading-relaxed">
+              {{ t.company.businessValue }}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] mb-1">
+              {{ t.company.addressLabel }}
+            </dt>
+            <dd class="text-xs text-[#CCD6F6] flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+              <span>{{ t.company.addressValue }}</span>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] mb-1">
+              {{ t.company.contactLabel }}
+            </dt>
+            <dd class="text-xs text-[#CCD6F6]">
+              {{ t.company.contactValue }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="border-t border-[#8892B0]/5 pt-8 mt-8 flex flex-wrap gap-4 text-xs text-[#8892B0] justify-between items-center">
+        <span>Establishment: 2026</span>
+        <span class="text-[#D4AF37] font-semibold">* Operating internationally in JST/ICT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Map Section -->
+  <section class="max-w-7xl mx-auto mb-20">
+    <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37] mb-4 text-center">
+      {% if language == 'ja' %}主要エリア{% else %}Operational Core Hub{% endif %}
+    </h2>
+    <div class="glass-panel p-2 rounded-2xl border-[#8892B0]/10 shadow-[0_10px_35px_-15px_rgba(2,12,27,0.8)] overflow-hidden h-[300px] md:h-[400px] relative flex items-center justify-center bg-[#0d1f3d]">
+      <!-- Simulated Dark Map graphic -->
+      <div class="absolute inset-0 bg-[#0c182c] flex flex-col items-center justify-center p-8 text-center">
+        <!-- Grid overlay -->
+        <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#8892b0_1px,transparent_1px),linear-gradient(to_bottom,#8892b0_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+        <!-- Glowing Map pin -->
+        <div class="relative mb-4 flex items-center justify-center">
+          <div class="absolute w-12 h-12 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 animate-ping"></div>
+          <div class="w-10 h-10 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center relative">
+            <i data-lucide="map-pin" class="w-5 h-5 text-[#D4AF37]"></i>
+          </div>
+        </div>
+
+        <h3 class="text-sm font-bold text-white mb-2">Bangkok, Thailand</h3>
+        <p class="max-w-md text-xs text-[#8892B0] leading-relaxed">
+          {% if language == 'ja' %}
+            タイ国内（バンコク等）の現地ヒアリング対応はもちろん、日本国内のクライアント様ともビデオチャットを通じ、円滑に制作・開発業務を行っています。
+          {% else %}
+            While our physical operations core is based in Bangkok, we collaborate closely with clients across Japan and other international countries using Zoom and LINE.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Callout -->
+  <section class="glass-panel p-8 md:p-12 rounded-3xl border-[#D4AF37]/15 relative overflow-hidden text-center max-w-4xl mx-auto">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
+      <h2 class="text-xl font-bold text-white flex items-center gap-2">
+        <i data-lucide="globe" class="w-5 h-5 text-[#D4AF37]"></i>
+        <span>{% if language == 'ja' %}日本とタイを繋ぐビジネスの架け橋に{% else %}Connecting Japan & Thailand Businesses{% endif %}</span>
+      </h2>
+      <p class="text-xs text-[#8892B0] leading-relaxed">
+        {% if language == 'ja' %}
+          私たちは、個人事業主・フリーランスから小規模店舗（飲食店、美容サロン、整体院等）、士業、EC運営者、 tender タイ進出日系企業・日本とタイを跨ぐビジネス事業者の皆様をサポートします。多言語対応からSEO、セキュリティ、保守運用まで一貫して支援可能です。
+        {% else %}
+          We support sole proprietors, local shops (restaurants, beauty salons, health clinics), legal services, e-commerce owners, Japanese firms launching in Bangkok, and operators running bilateral trade systems between Japan & Thailand.
+        {% endif %}
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-2">
+        <a href="/contact" class="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.2)]">
+          <span>{{ t.nav.contact }}</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-full bg-[#06C755] hover:bg-[#05b04b] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+          <i data-lucide="message-square" class="w-4 h-4 fill-white text-white"></i>
+          {{ t.hero.ctaLine }}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

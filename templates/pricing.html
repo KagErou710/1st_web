@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto">
+  <!-- Header -->
+  <div class="text-center mb-20 flex flex-col gap-4 max-w-2xl mx-auto">
+    <span class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.nav.pricing }}</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      <span class="text-gradient-gold">{% if language == 'ja' %}料金プラン・費用{% else %}Pricing Plans{% endif %}</span>
+    </h1>
+    <p class="text-sm text-[#8892B0] leading-relaxed">
+      {% if language == 'ja' %}
+        個人事業主・中小企業のお客様が導入しやすいよう、初期費用を抑えた明朗な料金設定にしています。ご要望に応じたカスタム提案も承ります。
+      {% else %}
+        Transparent and competitive pricing modeled to match single startups up to expanding corporations. We also structure custom development terms.
+      {% endif %}
+    </p>
+    <div class="w-16 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-24">
+    <!-- Starter Plan -->
+    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#8892B0]/10 hover:border-[#D4AF37]/25 transition-all duration-300">
+      <div>
+        <span class="text-xs font-bold text-[#A8B2D1] tracking-wider uppercase bg-[#233554] px-3 py-1 rounded">
+          Starter
+        </span>
+        <h2 class="text-xl font-bold text-white mt-4 mb-2">{{ t.pricing.starterTitle }}</h2>
+        <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.starterDesc }}</p>
+        <div class="flex items-baseline gap-1 mb-6 border-b border-[#8892B0]/5 pb-6">
+          <span class="text-4xl font-extrabold text-[#D4AF37]">{{ t.pricing.starterPrice }}</span>
+          <span class="text-xs text-[#8892B0]">{{ t.pricing.starterPeriod }}</span>
+        </div>
+        <ul class="flex flex-col gap-3">
+          {% for feature in t.pricing.starterFeatures %}
+          <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+            <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+            <span>{{ feature }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <a href="/contact?plan=starter" class="mt-8 block w-full text-center py-3 rounded-lg border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A192F] text-xs font-bold uppercase tracking-wider transition-all duration-300">
+        {{ t.pricing.ctaContact }}
+      </a>
+    </div>
+
+    <!-- Standard Plan (Highlighted) -->
+    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#D4AF37]/45 relative shadow-[0_20px_40px_-20px_rgba(212,175,55,0.25)] bg-[#112240]/70">
+      <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-[#0A192F] text-[10px] font-bold tracking-widest px-4 py-1 rounded-full uppercase shadow-md">
+        Recommend
+      </span>
+
+      <div>
+        <span class="text-xs font-bold text-[#D4AF37] tracking-wider uppercase bg-[#D4AF37]/10 px-3 py-1 rounded border border-[#D4AF37]/20">
+          Standard
+        </span>
+        <h2 class="text-xl font-bold text-white mt-4 mb-2">{{ t.pricing.standardTitle }}</h2>
+        <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.standardDesc }}</p>
+        <div class="flex items-baseline gap-1 mb-6 border-b border-[#8892B0]/5 pb-6">
+          <span class="text-4xl font-extrabold text-[#D4AF37]">{{ t.pricing.standardPrice }}</span>
+          <span class="text-xs text-[#8892B0]">{{ t.pricing.standardPeriod }}</span>
+        </div>
+        <ul class="flex flex-col gap-3">
+          {% for feature in t.pricing.standardFeatures %}
+          <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+            <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+            <span>{{ feature }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <a href="/contact?plan=standard" class="mt-8 block w-full text-center py-3 rounded-lg bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.25)]">
+        {{ t.pricing.ctaContact }}
+      </a>
+    </div>
+
+    <!-- Maintenance Plan -->
+    <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#8892B0]/10 hover:border-[#D4AF37]/25 transition-all duration-300">
+      <div>
+        <span class="text-xs font-bold text-[#A8B2D1] tracking-wider uppercase bg-[#233554] px-3 py-1 rounded">
+          Support
+        </span>
+        <h2 class="text-xl font-bold text-white mt-4 mb-2">{{ t.pricing.maintenanceTitle }}</h2>
+        <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.maintenanceDesc }}</p>
+        <div class="flex items-baseline gap-1 mb-6 border-b border-[#8892B0]/5 pb-6">
+          <span class="text-4xl font-extrabold text-[#D4AF37]">{{ t.pricing.maintenancePrice }}</span>
+          <span class="text-xs text-[#8892B0]">{{ t.pricing.maintenancePeriod }}</span>
+        </div>
+        <ul class="flex flex-col gap-3">
+          {% for feature in t.pricing.maintenanceFeatures %}
+          <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+            <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+            <span>{{ feature }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <a href="/contact?plan=maintenance" class="mt-8 block w-full text-center py-3 rounded-lg border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A192F] text-xs font-bold uppercase tracking-wider transition-all duration-300">
+        {{ t.pricing.ctaContact }}
+      </a>
+    </div>
+  </div>
+
+  <!-- Comparison Table -->
+  {% set comparisonRows = [
+    {'name': "制作ページ数" if language == 'ja' else "Number of Pages", 'starter': "最大 3 ページ", 'standard': "5 〜 10 ページ", 'custom': "無制限 (応相談)"},
+    {'name': "デザイン設計" if language == 'ja' else "Design Customization", 'starter': "テンプレートベース", 'standard': "セミカスタム設計", 'custom': "完全フルカスタム"},
+    {'name': "スマートフォン最適化" if language == 'ja' else "Mobile Responsiveness", 'starter': true, 'standard': true, 'custom': true},
+    {'name': "お問い合わせフォーム" if language == 'ja' else "Contact Form", 'starter': true, 'standard': true, 'custom': true},
+    {'name': "SSL暗号化 (HTTPS)" if language == 'ja' else "SSL Encryption", 'starter': true, 'standard': true, 'custom': true},
+    {'name': "基本SEOメタ設定" if language == 'ja' else "Basic SEO Config", 'starter': true, 'standard': true, 'custom': true},
+    {'name': "ブログ・お知らせ機能" if language == 'ja' else "Blog / CMS Integration", 'starter': false, 'standard': true, 'custom': true},
+    {'name': "SNS連携 (FB/LINE)" if language == 'ja' else "Social Media Links", 'starter': false, 'standard': true, 'custom': true},
+    {'name': "多言語切り替え機能" if language == 'ja' else "Multilingual Toggle", 'starter': false, 'standard': true, 'custom': true},
+    {'name': "高度な内部SEO" if language == 'ja' else "Advanced On-page SEO", 'starter': false, 'standard': "オプション", 'custom': true},
+    {'name': "顧客管理・在庫連携" if language == 'ja' else "Custom DB / Admin Systems", 'starter': false, 'standard': false, 'custom': true}
+  ] %}
+
+  <section class="mb-24 max-w-5xl mx-auto">
+    <h2 class="text-xl font-bold text-white mb-8 text-center">{{ t.pricing.tableTitle }}</h2>
+    <div class="overflow-x-auto rounded-xl border border-[#D4AF37]/15 shadow-[0_10px_30px_-15px_rgba(2,12,27,0.8)]">
+      <table class="w-full text-left border-collapse min-w-[600px]">
+        <thead>
+          <tr class="bg-[#112240]/85 border-b border-[#D4AF37]/15">
+            <th class="p-4 text-xs font-bold uppercase tracking-wider text-[#D4AF37]">{{ t.pricing.tableFeatures }}</th>
+            <th class="p-4 text-xs font-bold uppercase tracking-wider text-white text-center w-1/4">{{ t.pricing.tableStarter }}</th>
+            <th class="p-4 text-xs font-bold uppercase tracking-wider text-[#D4AF37] text-center w-1/4">{{ t.pricing.tableStandard }}</th>
+            <th class="p-4 text-xs font-bold uppercase tracking-wider text-white text-center w-1/4">
+              {% if language == 'ja' %}開発カスタム{% else %}Enterprise System{% endif %}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#8892B0]/5 bg-[#112240]/25">
+          {% for row in comparisonRows %}
+          <tr class="hover:bg-[#112240]/45 transition-colors">
+            <td class="p-4 text-xs font-semibold text-[#CCD6F6]">{{ row.name }}</td>
+
+            <!-- Starter -->
+            <td class="p-4 text-xs text-center text-[#8892B0]">
+              {% if row.starter is sameas true %}
+                <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] mx-auto"></i>
+              {% elif row.starter is sameas false %}
+                <i data-lucide="x" class="w-4 h-4 text-red-500/50 mx-auto"></i>
+              {% else %}
+                {{ row.starter }}
+              {% endif %}
+            </td>
+
+            <!-- Standard -->
+            <td class="p-4 text-xs text-center text-[#D4AF37] font-medium">
+              {% if row.standard is sameas true %}
+                <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] mx-auto"></i>
+              {% elif row.standard is sameas false %}
+                <i data-lucide="x" class="w-4 h-4 text-red-500/50 mx-auto"></i>
+              {% else %}
+                {{ row.standard }}
+              {% endif %}
+            </td>
+
+            <!-- Custom -->
+            <td class="p-4 text-xs text-center text-white">
+              {% if row.custom is sameas true %}
+                <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] mx-auto"></i>
+              {% elif row.custom is sameas false %}
+                <i data-lucide="x" class="w-4 h-4 text-red-500/50 mx-auto"></i>
+              {% else %}
+                {{ row.custom }}
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="max-w-3xl mx-auto">
+    <h2 class="text-xl font-bold text-white mb-8 text-center flex items-center justify-center gap-2">
+      <i data-lucide="help-circle" class="w-5 h-5 text-[#D4AF37]"></i>
+      <span>{{ t.pricing.faqTitle }}</span>
+    </h2>
+
+    <div class="flex flex-col gap-4">
+      {% for faq in t.pricing.faqs %}
+      <div class="faq-item glass-panel rounded-xl border-[#8892B0]/10 overflow-hidden transition-all duration-300">
+        <button class="faq-button w-full p-5 flex items-center justify-between text-left focus:outline-none hover:bg-[#112240]/40 transition-colors">
+          <span class="text-sm font-bold text-white pr-4">{{ faq.q }}</span>
+          <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-[#A8B2D1] shrink-0"></i>
+        </button>
+
+        <div class="faq-content transition-all duration-300 overflow-hidden max-h-0">
+          <p class="p-5 text-xs text-[#8892B0] leading-relaxed whitespace-pre-line bg-[#0A192F]/30">
+            {{ faq.a }}
+          </p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CTA Box -->
+  <section class="mt-24 glass-panel p-8 md:p-12 rounded-3xl border-[#D4AF37]/15 text-center relative overflow-hidden max-w-4xl mx-auto">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="relative z-10 max-w-xl mx-auto flex flex-col items-center gap-6">
+      <h2 class="text-xl font-bold text-white">
+        {% if language == 'ja' %}お見積もり・構成提案は無料です{% else %}Request a detailed quotation or project proposal{% endif %}
+      </h2>
+      <p class="text-xs text-[#8892B0] leading-relaxed">
+        {% if language == 'ja' %}
+          「こんな機能を入れたらいくらになる？」「予算内でどの程度制作可能？」といったお問い合わせでも結構です。まずはお気軽にご連絡ください。
+        {% else %}
+          Want to analyze feature scopes within a fixed budget? Contact us for a detailed breakdown quote.
+        {% endif %}
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-2">
+        <a href="/contact" class="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.2)]">
+          <span>{{ t.nav.contact }}</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-full bg-[#06C755] hover:bg-[#05b04b] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+          <i data-lucide="message-square" class="w-4 h-4 fill-white text-white"></i>
+          {{ t.hero.ctaLine }}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const faqButtons = document.querySelectorAll(".faq-button");
+    faqButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = button.querySelector(".chevron-icon");
+        
+        const isOpen = content.classList.contains("max-h-[300px]");
+        
+        // Close all other items
+        document.querySelectorAll(".faq-content").forEach((c) => {
+          c.classList.remove("max-h-[300px]", "border-t", "border-[#8892B0]/5");
+          c.classList.add("max-h-0");
+        });
+        document.querySelectorAll(".chevron-icon").forEach((i) => {
+          i.setAttribute("data-lucide", "chevron-down");
+        });
+
+        if (!isOpen) {
+          content.classList.remove("max-h-0");
+          content.classList.add("max-h-[300px]", "border-t", "border-[#8892B0]/5");
+          icon.setAttribute("data-lucide", "chevron-up");
+        }
+        
+        // Redraw icons
+        lucide.createIcons();
+      });
+    });
+  });
+</script>
+{% endblock %}

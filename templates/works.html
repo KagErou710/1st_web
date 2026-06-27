@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto min-h-[75vh] flex flex-col justify-center">
+  <!-- Header -->
+  <div class="text-center mb-16 flex flex-col gap-4 max-w-2xl mx-auto">
+    <span class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.nav.works }}</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      <span class="text-gradient-gold">{{ t.works.title }}</span>
+    </h1>
+    <p class="text-sm text-[#8892B0] leading-relaxed">
+      {{ t.works.subtitle }}
+    </p>
+    <div class="w-16 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+  </div>
+
+  <!-- Main Preparing Banner Card -->
+  <div class="max-w-4xl mx-auto w-full glass-panel p-8 md:p-12 rounded-3xl border-[#D4AF37]/20 text-center relative overflow-hidden mb-16 shadow-[0_15px_40px_-20px_rgba(2,12,27,0.9)]">
+    <!-- Glow -->
+    <div class="absolute top-0 right-0 w-48 h-48 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
+      <div class="w-16 h-16 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-center justify-center animate-[float_6s_ease-in-out_infinite]">
+        <i data-lucide="lock" class="w-6 h-6 text-[#D4AF37]"></i>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-white tracking-wide">
+        {{ t.works.preparing }}
+      </h2>
+
+      <p class="text-xs text-[#A8B2D1] leading-relaxed whitespace-pre-line">
+        {{ t.works.preparingDesc }}
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-2">
+        <a href="/contact?subject=request_portfolio" class="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.2)]">
+          <span>{% if language == 'ja' %}実績の個別開示を依頼する{% else %}Request Private Portfolio{% endif %}</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="/" class="px-8 py-3 rounded-full border border-[#8892B0]/30 hover:border-[#D4AF37] text-[#A8B2D1] hover:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-colors duration-300">
+          {{ t.works.ctaHome }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Placeholder Cards Grid (Confidential preview) -->
+  {% set mockPlaceholders = [
+    {
+      'title': "タイ進出支援 多言語コーポレートサイト" if language == 'ja' else "Multilingual Corporate Portal (TH/JP/EN)",
+      'category': "ホームページ制作" if language == 'ja' else "Website Production",
+      'industry': "コンサルティング業" if language == 'ja' else "Consulting Agency",
+      'icon': 'globe'
+    },
+    {
+      'title': "製造業向け見積依頼(RFQ)管理システム" if language == 'ja' else "RFQ & Quotation Workflow System",
+      'category': "システム開発" if language == 'ja' else "System Development",
+      'industry': "精密機械部品メーカー" if language == 'ja' else "Precision Machining Manufacturer",
+      'icon': 'cpu'
+    },
+    {
+      'title': "飲食店向け店舗紹介・予約獲得LP" if language == 'ja' else "Restaurant Reservation Landing Page",
+      'category': "ホームページ制作" if language == 'ja' else "Website Production",
+      'industry': "日系飲食チェーン" if language == 'ja' else "Japanese Restaurant Chain",
+      'icon': 'layout'
+    }
+  ] %}
+
+  <div class="max-w-5xl mx-auto w-full">
+    <h3 class="text-xs uppercase font-extrabold tracking-widest text-[#8892B0] text-center mb-8 flex items-center justify-center gap-2">
+      <i data-lucide="eye-off" class="w-4 h-4 text-[#D4AF37]/60"></i>
+      <span>{% if language == 'ja' %}実績プレビュー (非公開案件を含む){% else %}Upcoming Case Studies Preview{% endif %}</span>
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for mock in mockPlaceholders %}
+      <div class="glass-panel p-6 rounded-2xl border-[#8892B0]/10 relative overflow-hidden select-none filter blur-[1.5px] hover:blur-0 transition-all duration-500 group">
+        <!-- Blur mask overlay -->
+        <div class="absolute inset-0 bg-[#0A192F]/40 backdrop-blur-[0.5px] z-10 flex flex-col items-center justify-center group-hover:opacity-0 transition-opacity duration-500">
+          <span class="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest bg-[#112240] px-3 py-1.5 rounded-full border border-[#D4AF37]/15 shadow">
+            Coming Soon
+          </span>
+        </div>
+
+        <div class="relative z-0 flex flex-col justify-between h-[180px]">
+          <div>
+            <div class="flex items-center justify-between text-[10px] text-[#8892B0] mb-4">
+              <span>{{ mock.industry }}</span>
+              <span class="bg-[#233554] px-2 py-0.5 rounded text-[#A8B2D1]">
+                {{ mock.category }}
+              </span>
+            </div>
+            <div class="flex items-start gap-3 mt-2">
+              <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/10 flex items-center justify-center shrink-0 border border-[#D4AF37]/15">
+                <i data-lucide="{{ mock.icon }}" class="w-5 h-5 text-[#D4AF37]"></i>
+              </div>
+              <h4 class="text-sm font-bold text-white leading-snug">
+                {{ mock.title }}
+              </h4>
+            </div>
+          </div>
+
+          <div class="border-t border-[#8892B0]/5 pt-4 flex items-center justify-between text-[11px] text-[#8892B0]">
+            <span class="flex items-center gap-1">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#D4AF37]/40"></i>
+              <span>{% if language == 'ja' %}課題と解決策{% else %}Challenge & Solution{% endif %}</span>
+            </span>
+            <span class="text-[#D4AF37]/40">→</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

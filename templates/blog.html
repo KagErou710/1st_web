@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto min-h-[80vh]">
+
+  {% if active_post %}
+  <!-- Single Article Reading View -->
+  <div class="max-w-4xl mx-auto min-h-[80vh]">
+    <!-- Back Button -->
+    <a href="/blog" class="inline-flex items-center gap-2 text-xs font-bold text-[#D4AF37] hover:text-white uppercase tracking-wider mb-8 transition-colors">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>{% if language == 'ja' %}記事一覧に戻る{% else %}Back to Articles{% endif %}</span>
+    </a>
+
+    <!-- Article Meta -->
+    <article class="glass-panel p-8 md:p-12 rounded-3xl border-[#D4AF37]/15 shadow-[0_15px_40px_-20px_rgba(2,12,27,0.9)] relative overflow-hidden">
+      <!-- Subtle Glow -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <header class="mb-8 border-b border-[#8892B0]/10 pb-8">
+        <div class="flex flex-wrap items-center gap-4 text-xs text-[#8892B0] mb-4">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-[#D4AF37]/60"></i>
+            <span>{{ active_post.date }}</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="user" class="w-4 h-4 text-[#D4AF37]/60"></i>
+            <span>Editor</span>
+          </span>
+          <span class="bg-[#D4AF37]/10 text-[#D4AF37] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/20 font-medium">
+            {{ active_post.category }}
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-4">
+          {{ active_post.title }}
+        </h1>
+
+        <p class="text-xs text-[#8892B0] italic">
+          Estimated read: 4 mins • Written for Web & System Solution Global
+        </p>
+      </header>
+
+      <!-- Article Content -->
+      <div class="text-[#CCD6F6] text-sm leading-relaxed whitespace-pre-line flex flex-col gap-6">
+        {{ active_post.content }}
+      </div>
+
+      <!-- Footer Share -->
+      <footer class="mt-12 border-t border-[#8892B0]/10 pt-8 flex items-center justify-between">
+        <a href="/blog" class="text-xs text-[#A8B2D1] hover:text-[#D4AF37] transition-colors font-semibold">
+          ← {% if language == 'ja' %}前のアページへ{% else %}Go Back{% endif %}
+        </a>
+        <button id="share-button" data-title="{{ active_post.title }}" class="inline-flex items-center gap-1.5 text-xs text-[#D4AF37] hover:text-white transition-colors cursor-pointer focus:outline-none">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>Share</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const shareBtn = document.getElementById("share-button");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          const title = shareBtn.getAttribute("data-title");
+          if (navigator.share) {
+            navigator.share({ title: title, url: window.location.href }).catch(() => {});
+          } else {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+              alert("{% if language == 'ja' %}リンクをコピーしました！{% else %}Link copied to clipboard!{% endif %}");
+            });
+          }
+        });
+      }
+    });
+  </script>
+
+  {% else %}
+  <!-- Articles Listing View -->
+  <!-- Page Header -->
+  <div class="text-center mb-16 flex flex-col gap-4 max-w-2xl mx-auto">
+    <span class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.nav.blog }}</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+      <span class="text-gradient-gold">{{ t.blog.title }}</span>
+    </h1>
+    <p class="text-sm text-[#8892B0] leading-relaxed">
+      {{ t.blog.subtitle }}
+    </p>
+    <div class="w-16 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+  </div>
+
+  <!-- Category Filter Pills -->
+  <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+    {% for category in t.blog.categories %}
+    <button type="button" data-category-index="{{ loop.index0 }}" class="category-pill text-xs font-semibold px-4 py-2 rounded-full border transition-all duration-300 {% if loop.first %}bg-[#D4AF37] text-[#0A192F] border-[#D4AF37] shadow-[0_2px_10px_rgba(212,175,55,0.3)]{% else %}bg-[#112240]/85 text-[#A8B2D1] border-[#8892B0]/10 hover:border-[#D4AF37]/30 hover:text-white{% endif %}">
+      {{ category }}
+    </button>
+    {% endfor %}
+  </div>
+
+  <!-- Blog Cards Grid -->
+  <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for post in t.blog.posts %}
+    {% set cat_idx = t.blog.categories.index(post.category) if post.category in t.blog.categories else 0 %}
+    <article data-category-index="{{ cat_idx }}" class="blog-card glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between group cursor-pointer" onclick="location.href='/blog?post={{ post.id }}'">
+      <div>
+        <div class="flex items-center justify-between text-[11px] text-[#8892B0] mb-4">
+          <span class="flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#D4AF37]/50"></i>
+            <span>{{ post.date }}</span>
+          </span>
+          <span class="bg-[#D4AF37]/10 text-[#D4AF37] px-2 py-0.5 rounded border border-[#D4AF37]/15 font-medium">
+            {{ post.category }}
+          </span>
+        </div>
+        <h3 class="text-base font-bold text-white mb-3 group-hover:text-[#D4AF37] transition-colors duration-300 leading-snug">
+          {{ post.title }}
+        </h3>
+        <p class="text-xs text-[#8892B0] leading-relaxed mb-6">
+          {{ post.excerpt }}
+        </p>
+      </div>
+      <a href="/blog?post={{ post.id }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] uppercase tracking-wider group-hover:text-white transition-colors pt-4 border-t border-[#8892B0]/5 text-left w-full focus:outline-none" onclick="event.stopPropagation();">
+        <span>{{ t.blog.readMore }}</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <!-- No Posts Found Card -->
+  <div id="no-posts-card" class="hidden text-center py-16 glass-panel rounded-2xl border-[#8892B0]/10 max-w-xl mx-auto">
+    <i data-lucide="book-open" class="w-10 h-10 text-[#D4AF37]/40 mx-auto mb-4 animate-pulse"></i>
+    <p class="text-sm text-[#8892B0]">
+      {% if language == 'ja' %}該当する記事が見つかりませんでした。{% else %}No articles found in this category.{% endif %}
+    </p>
+  </div>
+
+  <!-- Info Notice -->
+  <div class="mt-20 max-w-2xl mx-auto text-center border-t border-[#8892B0]/5 pt-10">
+    <div class="inline-flex items-center gap-2 text-xs text-[#8892B0] bg-[#112240]/45 px-4 py-2 rounded-full border border-[#8892B0]/10">
+      <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#D4AF37]"></i>
+      <span>
+        {% if language == 'ja' %}
+          私たちは定期的に技術発信を行っています。お気に入り登録して最新情報をご確認ください。
+        {% else %}
+          We post standard code reviews and business analyses monthly. Bookmark to stay updated.
+        {% endif %}
+      </span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const pills = document.querySelectorAll(".category-pill");
+      const cards = document.querySelectorAll(".blog-card");
+      const noPostsCard = document.getElementById("no-posts-card");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          // Deactivate all pills
+          pills.forEach((p) => {
+            p.classList.remove("bg-[#D4AF37]", "text-[#0A192F]", "border-[#D4AF37]", "shadow-[0_2px_10px_rgba(212,175,55,0.3)]");
+            p.classList.add("bg-[#112240]/85", "text-[#A8B2D1]", "border-[#8892B0]/10", "hover:border-[#D4AF37]/30", "hover:text-white");
+          });
+
+          // Activate selected pill
+          pill.classList.add("bg-[#D4AF37]", "text-[#0A192F]", "border-[#D4AF37]", "shadow-[0_2px_10px_rgba(212,175,55,0.3)]");
+          pill.classList.remove("bg-[#112240]/85", "text-[#A8B2D1]", "border-[#8892B0]/10", "hover:border-[#D4AF37]/30", "hover:text-white");
+
+          const selectedIdx = parseInt(pill.getAttribute("data-category-index"), 10);
+          let visibleCount = 0;
+
+          cards.forEach((card) => {
+            const cardIdx = parseInt(card.getAttribute("data-category-index"), 10);
+            if (selectedIdx === 0 || cardIdx === selectedIdx) {
+              card.style.display = "flex";
+              visibleCount++;
+            } else {
+              card.style.display = "none";
+            }
+          });
+
+          if (visibleCount === 0) {
+            noPostsCard.classList.remove("hidden");
+          } else {
+            noPostsCard.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+  {% endif %}
+
+</div>
+{% endblock %}

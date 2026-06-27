@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="relative w-full">
+  <!-- 1. Hero Section -->
+  <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden border-b border-[#D4AF37]/10 px-6 py-24 md:py-32">
+    <!-- Ambient Glows -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none animate-[pulseSlow_3s_ease-in-out_infinite]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#233554]/40 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="relative max-w-5xl mx-auto text-center z-10 flex flex-col items-center gap-6 animate-[fadeInUp_0.8s_ease-out_forwards]">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#112240]/80 border border-[#D4AF37]/20 text-xs font-semibold uppercase tracking-wider text-[#D4AF37] shadow-[0_4px_12px_rgba(212,175,55,0.08)] mb-2">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>{{ t.hero.badge }}</span>
+      </div>
+
+      <!-- Catchphrase -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        {% if language == 'ja' %}
+          あなたのビジネスを
+          <br class="sm:hidden">
+          <span class="text-gradient-gold">世界へ。</span>
+        {% else %}
+          <span class="text-gradient-gold">{{ t.hero.title }}</span>
+        {% endif %}
+      </h1>
+
+      <!-- Subcopy -->
+      <p class="max-w-2xl text-base sm:text-lg text-[#A8B2D1] leading-relaxed font-normal">
+        {{ t.hero.subtitle }}
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-6 w-full sm:w-auto">
+        <a href="/contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] font-semibold text-sm tracking-wide transition-all duration-300 text-center shadow-[0_4px_25px_rgba(212,175,55,0.35)] hover:shadow-[0_4px_30px_rgba(212,175,55,0.5)] transform hover:-translate-y-0.5">
+          {{ t.hero.ctaContact }}
+        </a>
+        <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#06C755] hover:bg-[#05b04b] text-white font-semibold text-sm tracking-wide transition-all duration-300 text-center flex items-center justify-center gap-2 shadow-[0_4px_25px_rgba(6,199,85,0.2)] hover:shadow-[0_4px_30px_rgba(6,199,85,0.35)] transform hover:-translate-y-0.5">
+          <i data-lucide="message-square" class="w-4 h-4 fill-white text-white"></i>
+          {{ t.hero.ctaLine }}
+        </a>
+        <a href="/contact?service=consultation" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#112240]/80 hover:bg-[#233554] text-white border border-[#8892B0]/25 hover:border-[#D4AF37]/50 font-semibold text-sm tracking-wide transition-all duration-300 text-center transform hover:-translate-y-0.5">
+          {{ t.hero.ctaFree }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Small Business Support Section -->
+  <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-[#D4AF37]/10 relative">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Left Column: Support Message -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="scroll-reveal" data-delay="0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 text-xs font-semibold tracking-wider text-[#D4AF37] shadow-sm">
+            <i data-lucide="heart" class="w-3.5 h-3.5 fill-[#D4AF37] text-[#D4AF37]"></i>
+            <span>{{ t.support.badge }}</span>
+          </div>
+        </div>
+
+        <div class="scroll-reveal" data-delay="100">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            {{ t.support.title }}
+          </h2>
+        </div>
+
+        <div class="scroll-reveal" data-delay="200">
+          <p class="text-sm sm:text-base text-[#A8B2D1] leading-relaxed font-normal">
+            {{ t.support.description }}
+          </p>
+        </div>
+
+        <div class="scroll-reveal mt-2" data-delay="300">
+          <div class="flex flex-wrap gap-4">
+            <a href="/contact" class="px-6 py-2.5 rounded-full bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] font-semibold text-xs tracking-wider transition-all duration-300 shadow-[0_4px_15px_rgba(212,175,55,0.25)]">
+              {{ t.hero.ctaContact }}
+            </a>
+            <a href="/company" class="px-6 py-2.5 rounded-full bg-[#112240]/85 hover:bg-[#233554] text-white border border-[#8892B0]/20 font-semibold text-xs tracking-wider transition-all duration-300">
+              {{ t.company.missionTitle }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Problem Checklist -->
+      <div class="lg:col-span-7 flex flex-col gap-8">
+        <div class="scroll-reveal">
+          <div class="flex flex-col gap-2">
+            <h3 class="text-2xl font-bold text-white tracking-tight">
+              {{ t.support.problemsTitle }}
+            </h3>
+            <p class="text-sm text-[#8892B0]">
+              {{ t.support.problemsSubtitle }}
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {% for item in t.support['items'] %}
+          <div class="scroll-reveal" data-delay="{{ loop.index0 * 100 }}" data-duration="800">
+            <div class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col gap-4 border-[#8892B0]/10 hover:border-[#D4AF37]/30 transition-all duration-300 h-full group">
+              <!-- Problem Section -->
+              <div class="flex gap-3 items-start border-b border-[#8892B0]/10 pb-4">
+                <div class="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-circle" class="w-4 h-4 text-red-400"></i>
+                </div>
+                <p class="text-xs sm:text-[13px] text-[#A8B2D1] font-medium leading-relaxed">
+                  {{ item.problem }}
+                </p>
+              </div>
+
+              <!-- Solution Section -->
+              <div class="flex flex-col gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+                  <h4 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                    {{ item.solutionTitle }}
+                  </h4>
+                </div>
+                <p class="text-xs text-[#8892B0] leading-relaxed font-normal">
+                  {{ item.solutionDesc }}
+                </p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Services Section -->
+  <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="scroll-reveal">
+      <div class="text-center mb-16 flex flex-col gap-3">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.services.title }}</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-white">{{ t.services.subtitle }}</p>
+        <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+      </div>
+    </div>
+
+    {% set service_icons = ['layout', 'cpu', 'trending-up', 'shield-check'] %}
+    {% set services_list = [
+      {'title': t.services.web, 'desc': t.services.webDesc, 'subs': t.services.webSub},
+      {'title': t.services.system, 'desc': t.services.systemDesc, 'subs': t.services.systemSub},
+      {'title': t.services.seo, 'desc': t.services.seoDesc, 'subs': t.services.seoSub},
+      {'title': t.services.maintenance, 'desc': t.services.maintenanceDesc, 'subs': t.services.maintenanceSub}
+    ] %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {% for service in services_list %}
+      <div class="scroll-reveal h-full" data-delay="{{ loop.index0 * 150 }}" data-duration="800">
+        <div class="glass-panel glass-panel-hover p-8 rounded-2xl flex flex-col justify-between h-full group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center mb-6 group-hover:bg-[#D4AF37]/20 transition-colors">
+              <i data-lucide="{{ service_icons[loop.index0] }}" class="w-6 h-6 text-[#D4AF37]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3 group-hover:text-[#D4AF37] transition-colors">
+              {{ service.title }}
+            </h3>
+            <p class="text-sm text-[#8892B0] leading-relaxed mb-6 min-h-[80px]">
+              {{ service.desc }}
+            </p>
+            <ul class="flex flex-col gap-2.5 mb-8 border-t border-[#8892B0]/10 pt-5">
+              {% for sub in service.subs %}
+              <li class="flex items-center gap-2 text-xs text-[#A8B2D1]">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-[#D4AF37] shrink-0"></i>
+                <span>{{ sub }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          <a href="/services" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] uppercase tracking-wider hover:text-white transition-colors">
+            <span>{{ t.services.ctaDetail }}</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 4. Why Choose Us Section -->
+  <section class="py-24 bg-[#112240]/30 border-y border-[#D4AF37]/10 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="scroll-reveal">
+        <div class="text-center mb-16 flex flex-col gap-3">
+          <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.whyUs.title }}</h2>
+          <p class="text-2xl sm:text-3xl font-bold text-white">{{ t.whyUs.subtitle }}</p>
+          <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+        </div>
+      </div>
+
+      {% set reasons = [
+        {'title': t.whyUs.reason1Title, 'desc': t.whyUs.reason1Desc, 'number': '01'},
+        {'title': t.whyUs.reason2Title, 'desc': t.whyUs.reason2Desc, 'number': '02'},
+        {'title': t.whyUs.reason3Title, 'desc': t.whyUs.reason3Desc, 'number': '03'},
+        {'title': t.whyUs.reason4Title, 'desc': t.whyUs.reason4Desc, 'number': '04'}
+      ] %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        {% for reason in reasons %}
+        <div class="scroll-reveal w-full" data-delay="{{ loop.index0 * 150 }}" data-distance="20">
+          <div class="flex gap-6 items-start group">
+            <span class="text-4xl md:text-5xl font-light text-[#D4AF37]/20 font-mono tracking-tighter group-hover:text-[#D4AF37]/60 transition-colors duration-300">
+              {{ reason.number }}
+            </span>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-lg font-bold text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+                {{ reason.title }}
+              </h3>
+              <p class="text-sm text-[#8892B0] leading-relaxed">{{ reason.desc }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Timeline Production Flow -->
+  <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="scroll-reveal">
+      <div class="text-center mb-16 flex flex-col gap-3">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.flow.title }}</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-white">{{ t.flow.subtitle }}</p>
+        <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+      </div>
+    </div>
+
+    <div class="relative timeline-line max-w-4xl mx-auto">
+      {% for step in t.flow.steps %}
+      <div class="relative flex flex-col md:flex-row md:justify-between items-start md:items-center mb-12 md:mb-16 last:mb-0 {% if loop.index0 % 2 == 0 %}md:flex-row-reverse{% endif %}">
+        <!-- Timeline marker -->
+        <div class="absolute left-[20px] md:left-1/2 w-8 h-8 rounded-full bg-[#0A192F] border-[2px] border-[#D4AF37] flex items-center justify-center -translate-x-[15px] md:-translate-x-1/2 z-10 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+          <span class="text-[10px] font-bold text-[#D4AF37]">{{ loop.index }}</span>
+        </div>
+
+        <!-- Empty spacer on desktop to balance -->
+        <div class="hidden md:block w-5/12"></div>
+
+        <!-- Content Panel -->
+        <div class="w-full md:w-5/12 pl-12 md:pl-0">
+          <div class="scroll-reveal" data-delay="100" data-distance="20">
+            <div class="glass-panel p-6 rounded-xl hover:border-[#D4AF37]/35 transition-all duration-300">
+              <h3 class="text-base font-bold text-white mb-2">{{ step.title }}</h3>
+              <p class="text-xs text-[#8892B0] leading-relaxed">{{ step.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 6. Pricing Preview Section -->
+  <section class="py-24 bg-[#112240]/25 border-y border-[#D4AF37]/10 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="scroll-reveal">
+        <div class="text-center mb-16 flex flex-col gap-3">
+          <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.pricing.title }}</h2>
+          <p class="text-2xl sm:text-3xl font-bold text-white">{{ t.pricing.subtitle }}</p>
+          <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12">
+        <!-- Starter Plan -->
+        <div class="scroll-reveal h-full" data-delay="0" data-duration="800">
+          <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#8892B0]/10 hover:border-[#D4AF37]/25 transition-all duration-300 h-full">
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">{{ t.pricing.starterTitle }}</h3>
+              <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.starterDesc }}</p>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-3xl font-bold text-[#D4AF37]">{{ t.pricing.starterPrice }}</span>
+                <span class="text-xs text-[#8892B0]">{{ t.pricing.starterPeriod }}</span>
+              </div>
+              <ul class="flex flex-col gap-3 pt-6 border-t border-[#8892B0]/5">
+                {% for f in t.pricing.starterFeatures[:3] %}
+                <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+                  <span>{{ f }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            <a href="/pricing" class="mt-8 block w-full text-center py-2.5 rounded-lg border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A192F] text-xs font-semibold uppercase tracking-wider transition-all duration-300">
+              {{ t.pricing.ctaMore }}
+            </a>
+          </div>
+        </div>
+
+        <!-- Standard Plan (Highlighted) -->
+        <div class="scroll-reveal h-full" data-delay="150" data-duration="800">
+          <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#D4AF37]/45 relative shadow-[0_15px_40px_-20px_rgba(212,175,55,0.2)] bg-[#112240]/80 h-full">
+            <!-- Popular badge -->
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-[#0A192F] text-[10px] font-bold tracking-widest px-4 py-1 rounded-full uppercase shadow-md">
+              Popular
+            </span>
+
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">{{ t.pricing.standardTitle }}</h3>
+              <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.standardDesc }}</p>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-3xl font-bold text-[#D4AF37]">{{ t.pricing.standardPrice }}</span>
+                <span class="text-xs text-[#8892B0]">{{ t.pricing.standardPeriod }}</span>
+              </div>
+              <ul class="flex flex-col gap-3 pt-6 border-t border-[#8892B0]/5">
+                {% for f in t.pricing.standardFeatures[:3] %}
+                <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+                  <span>{{ f }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            <a href="/pricing" class="mt-8 block w-full text-center py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] text-xs font-semibold uppercase tracking-wider transition-all duration-300">
+              {{ t.pricing.ctaMore }}
+            </a>
+          </div>
+        </div>
+
+        <!-- Maintenance Plan -->
+        <div class="scroll-reveal h-full" data-delay="300" data-duration="800">
+          <div class="glass-panel p-8 rounded-2xl flex flex-col justify-between border-[#8892B0]/10 hover:border-[#D4AF37]/25 transition-all duration-300 h-full">
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">{{ t.pricing.maintenanceTitle }}</h3>
+              <p class="text-xs text-[#8892B0] leading-relaxed mb-6">{{ t.pricing.maintenanceDesc }}</p>
+              <div class="flex items-baseline gap-1 mb-6">
+                <span class="text-3xl font-bold text-[#D4AF37]">{{ t.pricing.maintenancePrice }}</span>
+                <span class="text-xs text-[#8892B0]">{{ t.pricing.maintenancePeriod }}</span>
+              </div>
+              <ul class="flex flex-col gap-3 pt-6 border-t border-[#8892B0]/5">
+                {% for f in t.pricing.maintenanceFeatures[:3] %}
+                <li class="flex items-center gap-2.5 text-xs text-[#A8B2D1]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#D4AF37] shrink-0"></i>
+                  <span>{{ f }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            <a href="/pricing" class="mt-8 block w-full text-center py-2.5 rounded-lg border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A192F] text-xs font-semibold uppercase tracking-wider transition-all duration-300">
+              {{ t.pricing.ctaMore }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Recent Blog Posts Section -->
+  <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="scroll-reveal">
+      <div class="text-center mb-16 flex flex-col gap-3">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-[#D4AF37]">{{ t.blog.title }}</h2>
+        <p class="text-2xl sm:text-3xl font-bold text-white">{{ t.blog.recentTitle }}</p>
+        <div class="w-12 h-1 bg-[#D4AF37] mx-auto mt-2 rounded"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      {% for post in t.blog.posts %}
+      <div class="scroll-reveal h-full" data-delay="{{ loop.index0 * 150 }}" data-duration="800">
+        <article class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between h-full group cursor-pointer" onclick="location.href='/blog?post={{ post.id }}'">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-[#8892B0] mb-4">
+              <span>{{ post.date }}</span>
+              <span class="bg-[#D4AF37]/10 text-[#D4AF37] px-2 py-0.5 rounded border border-[#D4AF37]/15">
+                {{ post.category }}
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-3 group-hover:text-[#D4AF37] transition-colors duration-300 leading-snug">
+              {{ post.title }}
+            </h3>
+            <p class="text-xs text-[#8892B0] leading-relaxed mb-6">
+              {{ post.excerpt }}
+            </p>
+          </div>
+          <a href="/blog?post={{ post.id }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] uppercase tracking-wider group-hover:text-white transition-colors pt-4 border-t border-[#8892B0]/5">
+            <span>{{ t.blog.readMore }}</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center">
+      <a href="/blog" class="inline-flex items-center gap-2 border border-[#8892B0]/30 hover:border-[#D4AF37] px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#A8B2D1] hover:text-[#D4AF37] transition-all duration-300">
+        <span>{{ t.nav.blog }}</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 8. CTA / Contact Footer Section -->
+  <section class="relative py-24 bg-gradient-to-b from-[#0A192F] to-[#020c1b] border-t border-[#D4AF37]/15 px-6 text-center overflow-hidden">
+    <!-- Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div class="relative max-w-4xl mx-auto z-10 flex flex-col items-center gap-6">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+        {% if language == 'ja' %}ビジネスの可能性を、今すぐ広げましょう。{% else %}Let's expand your business potential today.{% endif %}
+      </h2>
+      <p class="max-w-xl text-sm text-[#A8B2D1] leading-relaxed">
+        {{ t.contact.subtitle }}
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
+        <a href="/contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#AA861E] text-[#0A192F] font-semibold text-sm tracking-wide transition-all duration-300 text-center shadow-[0_4px_25px_rgba(212,175,55,0.3)]">
+          {{ t.nav.contact }}
+        </a>
+        <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#06C755] hover:bg-[#05b04b] text-white font-semibold text-sm tracking-wide transition-all duration-300 text-center flex items-center justify-center gap-2">
+          <i data-lucide="message-square" class="w-4 h-4 fill-white text-white"></i>
+          {{ t.hero.ctaLine }}
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
